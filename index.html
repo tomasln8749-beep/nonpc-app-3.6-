@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoNPC</title>
+  <meta name="theme-color" content="#0f0f0f">
+  <meta name="description" content="Misiones sociales con progreso real y validacion comunitaria.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleMenu(false)"></div>
+
+  <nav id="menu" class="menu" aria-label="Menu principal">
+    <div class="menu-top">
+      <span class="menu-brand">NoNPC</span>
+      <button class="icon-btn" type="button" onclick="toggleMenu(false)" aria-label="Cerrar menu">&times;</button>
+    </div>
+    <div class="menu-links">
+      <button class="menu-link" type="button" data-view="home" onclick="renderHome()">Inicio</button>
+      <button class="menu-link" type="button" data-view="missions" onclick="renderMisiones()">Misiones</button>
+      <button class="menu-link" type="button" data-view="feed" onclick="renderFeed()">Feed</button>
+      <button class="menu-link" type="button" data-view="profile" onclick="renderPerfil()">Perfil</button>
+      <button class="menu-link" id="menuAuthButton" type="button" onclick="login()">Login con Google</button>
+    </div>
+  </nav>
+
+  <div class="mobile-shell">
+    <header class="mobile-header">
+      <div>
+        <p class="header-kicker">vida real en hard mode</p>
+        <h1 class="app-title">NoNPC</h1>
+      </div>
+      <button class="icon-btn" type="button" onclick="toggleMenu()" aria-label="Abrir menu">&#9776;</button>
+    </header>
+
+    <main id="app" class="app-main"></main>
+  </div>
+
+  <script type="module">
+    import { app } from "./js/firebase-config.js";
+
+    if (app) {
+      console.log("Firebase conectado");
+    }
+  </script>
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>
